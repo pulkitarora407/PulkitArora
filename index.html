@@ -63,22 +63,30 @@ a{color:inherit}
 .menu-btn{display:none;font-family:var(--display);font-weight:600;font-size:.9375rem;background:transparent;border:1px solid var(--field);color:var(--ink);padding:.6rem 1rem;border-radius:8px;cursor:pointer}
 
 /* Hero */
-.hero{padding-block:clamp(2.5rem,7vw,6rem) clamp(3.5rem,7vw,6rem)}
+.hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(2rem,5vw,4rem)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2.5rem,5vw,5rem);align-items:center}
 .hero h1{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:clamp(2.35rem,5.3vw,4.6rem);line-height:1.04;letter-spacing:-.035em}
 .hero-lede{margin-top:1.5rem;max-width:34rem;font-size:1.25rem;line-height:1.55}
 .hero-actions{margin-top:2.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem}
 
-/* Ledger: the one bold element */
+/* Hero 3D scene */
+.hero-3d{position:relative;width:100%;aspect-ratio:1/1;max-height:34rem;justify-self:end}
+.hero-3d canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.hero-grid.no-3d{grid-template-columns:minmax(0,46rem)}
+
+/* Ledger strip: the one bold block */
+.strip{padding-bottom:clamp(3rem,6vw,5rem)}
 .ledger{background:var(--blue);color:#fff;border-radius:14px;padding:clamp(1.5rem,3vw,2.25rem)}
+.ledger-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.25rem}
 .ledger-title{font-family:var(--display);font-weight:700;font-size:1.125rem;line-height:1.3}
-.ledger-note{margin-top:.15rem;font-family:var(--display);font-weight:400;font-size:.9375rem;line-height:1.5;color:rgba(255,255,255,.88)}
-.ledger dl{margin-top:1.25rem}
-.ledger-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:1rem;border-top:1px solid rgba(255,255,255,.3)}
+.ledger-note{font-family:var(--display);font-weight:400;font-size:.9375rem;line-height:1.5;color:rgba(255,255,255,.88)}
+.ledger dl{margin-top:1.5rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.ledger-row{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.45rem;padding:.25rem 1.25rem;border-left:1px solid rgba(255,255,255,.3)}
+.ledger-row:first-child{padding-left:0;border-left:0}
 .ledger dt{font-family:var(--display);font-weight:500;font-size:.9375rem;color:rgba(255,255,255,.9)}
-.ledger dd{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ledger-row.is-key dd{font-size:clamp(2.2rem,4vw,3.25rem)}
-html.js .ledger-row{animation:rowIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 110ms + 150ms)}
+.ledger dd{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
+html.js .ledger:not(.is-in) .ledger-row{opacity:0}
+html.js .ledger.is-in .ledger-row{animation:rowIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 110ms)}
 @keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* Sections */
@@ -94,7 +102,9 @@ html.js .ledger-row{animation:rowIn .55s cubic-bezier(.2,.7,.2,1) both;animation
 .work-item{grid-column:span 6}
 .work-item.is-wide{grid-column:span 12}
 .work-item.is-third{grid-column:span 4}
-.shot{display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0;transition:border-color .15s}
+.shot{position:relative;display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0;transition:border-color .15s,transform .25s ease-out,box-shadow .25s ease-out;will-change:transform}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
+@media (hover:hover) and (pointer:fine){.shot:hover{box-shadow:0 18px 40px -18px rgba(19,23,27,.35)}.shot:hover::after{opacity:1}}
 .shot:hover{border-color:var(--blue)}
 .shot img{display:block;width:100%;height:auto}
 .is-third .shot{aspect-ratio:4/5}
@@ -177,6 +187,11 @@ dialog.lightbox::backdrop{background:rgba(10,12,16,.97)}
 /* Responsive */
 @media (max-width:900px){
   .hero-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-3d{aspect-ratio:4/3;max-height:22rem;justify-self:stretch}
+  .ledger dl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.25rem}
+  .ledger-row{padding:.25rem 1rem}
+  .ledger-row:nth-child(odd){padding-left:0;border-left:0}
+  .ledger-row:last-child{grid-column:1/-1;border-left:0;padding:1.25rem 0 0;border-top:1px solid rgba(255,255,255,.3)}
   .split{grid-template-columns:1fr}
   .split>.section-title{position:static}
   .work-item,.work-item.is-third{grid-column:span 12}
@@ -234,9 +249,17 @@ dialog.lightbox::backdrop{background:rgba(10,12,16,.97)}
           <a class="text-link" href="mailto:pulkitarora407@gmail.com">Email me</a>
         </div>
       </div>
-      <aside class="ledger" aria-label="Results at RupeeLending">
-        <p class="ledger-title">Results at RupeeLending</p>
-        <p class="ledger-note">Meta Ads for a fintech lending brand at Fincloud Technologies.</p>
+      <div class="hero-3d" id="hero-3d" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Results at RupeeLending">
+    <div class="wrap">
+      <div class="ledger" id="ledger">
+        <div class="ledger-head">
+          <p class="ledger-title">Results at RupeeLending</p>
+          <p class="ledger-note">Meta Ads for a fintech lending brand at Fincloud Technologies.</p>
+        </div>
         <dl>
           <div class="ledger-row" style="--i:0"><dt>Active campaigns</dt><dd data-count="68" data-suf="+">68+</dd></div>
           <div class="ledger-row" style="--i:1"><dt>Ad spend managed</dt><dd data-count="7.5" data-dec="1" data-pre="₹" data-suf="L+">₹7.5L+</dd></div>
@@ -244,7 +267,7 @@ dialog.lightbox::backdrop{background:rgba(10,12,16,.97)}
           <div class="ledger-row" style="--i:3"><dt>Total reach</dt><dd data-count="31" data-suf="L+">31L+</dd></div>
           <div class="ledger-row is-key" style="--i:4"><dt>Lowest cost per result</dt><dd data-count="12.97" data-dec="2" data-pre="₹">₹12.97</dd></div>
         </dl>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -532,12 +555,15 @@ dialog.lightbox::backdrop{background:rgba(10,12,16,.97)}
     });
   }
 
-  /* Hero ledger: numbers count up once on load */
-  if (!reduce) {
-    [].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el, i){
+  /* Results strip: rows rise in and numbers count up when it scrolls into view */
+  var ledger = document.getElementById('ledger');
+  function runLedger(){
+    ledger.classList.add('is-in');
+    if (reduce) return;
+    [].slice.call(ledger.querySelectorAll('[data-count]')).forEach(function(el, i){
       var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
       var pre = el.dataset.pre || '', suf = el.dataset.suf || '', finalText = el.textContent;
-      var delay = 250 + i * 110, dur = 1000, t0 = null;
+      var delay = i * 110, dur = 1000, t0 = null;
       function fmt(v){ return pre + v.toFixed(dec) + suf; }
       el.textContent = fmt(0);
       function step(t){
@@ -548,6 +574,14 @@ dialog.lightbox::backdrop{background:rgba(10,12,16,.97)}
       }
       requestAnimationFrame(step);
     });
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var ledgerIO = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) { ledgerIO.disconnect(); runLedger(); }
+    }, {threshold:.35});
+    ledgerIO.observe(ledger);
+  } else {
+    runLedger();
   }
 
   /* Lightbox */
@@ -571,6 +605,19 @@ dialog.lightbox::backdrop{background:rgba(10,12,16,.97)}
       if (typeof dlg.showModal === 'function') { dlg.showModal(); document.body.style.overflow = 'hidden'; }
     });
   });
+  /* 3D tilt and glare on work images (mouse devices only) */
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    shots.forEach(function(s){
+      s.addEventListener('pointermove', function(e){
+        var r = s.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        s.style.setProperty('--mx', (x * 100) + '%');
+        s.style.setProperty('--my', (y * 100) + '%');
+        s.style.transform = 'perspective(1000px) rotateX(' + ((0.5 - y) * 6) + 'deg) rotateY(' + ((x - 0.5) * 8) + 'deg) scale(1.01)';
+      });
+      s.addEventListener('pointerleave', function(){ s.style.transform = ''; });
+    });
+  }
   document.getElementById('lb-prev').addEventListener('click', function(){ show(cur - 1); });
   document.getElementById('lb-next').addEventListener('click', function(){ show(cur + 1); });
   document.getElementById('lb-close').addEventListener('click', function(){ dlg.close(); });
@@ -610,6 +657,177 @@ dialog.lightbox::backdrop{background:rgba(10,12,16,.97)}
       .then(function(){ btn.disabled = false; btn.textContent = 'Send message'; });
   });
 })();
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+const host = document.getElementById('hero-3d');
+
+async function init() {
+  if (!host) return;
+  try {
+    const THREE = await import('three');
+    const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    host.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+    const center = new THREE.Vector3(0, 2.05, 0);
+    const dir = new THREE.Vector3(0.45, 0.3, 0.85).normalize();
+
+    const key = new THREE.DirectionalLight(0xffffff, 2.4);
+    key.position.set(5, 9, 6);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    const sc = key.shadow.camera;
+    sc.left = -7; sc.right = 7; sc.top = 7; sc.bottom = -7; sc.near = 1; sc.far = 30;
+    key.shadow.bias = -0.0004;
+    scene.add(key);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xaab4ff, 0.7));
+
+    const stage = new THREE.Group();
+    scene.add(stage);
+
+    // Ground shadow catcher and a white plinth
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.2 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.22;
+    floor.receiveShadow = true;
+    stage.add(floor);
+
+    const plinth = new THREE.Mesh(
+      new RoundedBoxGeometry(7.2, 0.22, 2.6, 5, 0.1),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0 })
+    );
+    plinth.position.y = -0.11;
+    plinth.receiveShadow = true;
+    plinth.castShadow = true;
+    stage.add(plinth);
+
+    // Six rising bars, light to deep blue
+    const heights = [0.8, 1.25, 1.75, 2.35, 3.05, 3.9];
+    const c0 = new THREE.Color('#A9B4FF');
+    const c1 = new THREE.Color('#2432D6');
+    const bars = heights.map((h, i) => {
+      const geo = new RoundedBoxGeometry(0.82, h, 0.82, 5, 0.14);
+      geo.translate(0, h / 2, 0);
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color().lerpColors(c0, c1, i / (heights.length - 1)),
+        roughness: 0.32,
+        metalness: 0,
+        clearcoat: 0.7,
+        clearcoatRoughness: 0.25
+      });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.x = (i - 2.5) * 1.15;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      stage.add(m);
+      return m;
+    });
+
+    // Growth arrow above the tallest bar
+    const ink = new THREE.MeshPhysicalMaterial({ color: 0x13171b, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+    const arrow = new THREE.Group();
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.0, 32), ink);
+    shaft.position.y = 0.5;
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.6, 32), ink);
+    head.position.y = 1.3;
+    shaft.castShadow = true; head.castShadow = true;
+    arrow.add(shaft, head);
+    arrow.rotation.z = -Math.PI / 4;
+    const arrowHolder = new THREE.Group();
+    arrowHolder.position.set(bars[bars.length - 1].position.x - 0.1, heights[heights.length - 1] + 0.55, 0);
+    arrowHolder.add(arrow);
+    stage.add(arrowHolder);
+
+    const easeOutBack = (x) => {
+      const c1b = 1.70158, c3 = c1b + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1b * Math.pow(x - 1, 2);
+    };
+    const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+
+    function fit() {
+      const R = 4.0;
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+      const dist = R / Math.sin(Math.min(vFov, hFov) / 2);
+      camera.position.copy(center).addScaledVector(dir, dist);
+      camera.lookAt(center);
+    }
+
+    let pointerX = 0, pointerY = 0;
+    if (!reduce) {
+      window.addEventListener('pointermove', (e) => {
+        pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+        pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+      }, { passive: true });
+    }
+
+    function pose(time) {
+      bars.forEach((b, i) => {
+        const p = reduce ? 1 : clamp01((time - 0.25 - i * 0.11) / 0.7);
+        b.scale.y = Math.max(0.0001, easeOutBack(p));
+      });
+      const ap = reduce ? 1 : clamp01((time - 1.35) / 0.6);
+      const s = Math.max(0.0001, easeOutBack(ap));
+      arrowHolder.scale.setScalar(s);
+      arrowHolder.position.y = heights[heights.length - 1] + 0.55 + (reduce ? 0 : Math.sin(time * 1.6) * 0.07);
+
+      const scrollY = Math.min(window.scrollY, 900) / 900;
+      const targetY = -0.5 + scrollY * 0.7 + (reduce ? 0 : pointerX * 0.35 + Math.sin(time * 0.35) * 0.05);
+      const targetX = reduce ? 0 : pointerY * 0.07;
+      stage.rotation.y += (targetY - stage.rotation.y) * (reduce ? 1 : 0.06);
+      stage.rotation.x += (targetX - stage.rotation.x) * (reduce ? 1 : 0.06);
+    }
+
+    function resize() {
+      const w = host.clientWidth, h = host.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      fit();
+      if (reduce) { pose(0); renderer.render(scene, camera); }
+    }
+    new ResizeObserver(resize).observe(host);
+    resize();
+
+    host.dataset.ready = '1';
+    if (reduce) { pose(0); renderer.render(scene, camera); return; }
+
+    let visible = true, raf = 0;
+    const t0 = performance.now();
+    function frame(now) {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      pose((now - t0) / 1000);
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(frame);
+    }
+    function start() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; start(); }).observe(host);
+    document.addEventListener('visibilitychange', start);
+    start();
+  } catch (err) {
+    host.hidden = true;
+    host.parentElement.classList.add('no-3d');
+  }
+}
+init();
+
 </script>
 </body>
 </html>
